@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Realizar Venta</title>
+  <link rel="stylesheet" href="static/css/style.css" />
+</head>
+<body>
+<div id="toast-container"></div>
+<div class="container">
+  <header>
+    <h1> Realizar Venta</h1>
+    <a class="back" href=".">⬅ Volver</a>
+  </header>
+
+  <!-- Buscar y agregar al carrito -->
+  <section class="card-form">
+    <h3>Agregar producto al carrito</h3>
+    <div class="toolbar" style="margin:0 0 10px">
+      <input id="buscarProductoInput" placeholder="Buscar producto por nombre…" />
+      <button id="btnBuscarProducto" class="secondary">Buscar</button>
+    </div>
+    <div class="row">
+      <label style="grid-column: 1 / -1">Producto
+        <select id="selProducto"></select>
+      </label>
+    </div>
+    <div class="row">
+      <label>Cantidad
+        <input id="cant" type="number" step="0.01" value="1" min="0.01" />
+      </label>
+      <div style="display:flex; align-items:flex-end">
+        <button id="btnAdd" style="width:100%">+ Añadir</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Tabla del carrito -->
+  <table class="tabla">
+    <thead>
+      <tr>
+        <th>ID</th><th>Producto</th><th>Cant.</th>
+        <th>Precio unit.</th><th>Subtotal</th><th></th>
+      </tr>
+    </thead>
+    <tbody id="carrito"></tbody>
+  </table>
+  <div id="cartTotal" class="cart-total" style="display:none">
+    <span>Subtotal estimado: <strong id="cartSubtotal">$0.00</strong></span>
+    <button class="secondary sm" id="btnLimpiarCarrito">🗑 Limpiar carrito</button>
+  </div>
+
+  <!-- Cliente y descuento -->
+  <section class="card-form">
+    <h3>Cliente (opcional)</h3>
+    <div class="row">
+      <label>ID cliente
+        <input id="cliId" type="number" placeholder="ID" />
+      </label>
+      <label>Nombre
+        <input id="cliNombre" type="text" placeholder="Nombre completo" />
+      </label>
+      <label>Teléfono
+        <input id="cliTel" type="text" placeholder="Teléfono" />
+      </label>
+    </div>
+
+    <h3>Descuento (opcional)</h3>
+    <div class="row">
+      <label>Tipo de descuento
+        <select id="descTipo">
+          <option value="">Sin descuento</option>
+          <option value="porcentaje">Porcentaje (%)</option>
+          <option value="fijo">Monto fijo ($)</option>
+        </select>
+      </label>
+      <label id="descValWrapper">Valor del descuento
+        <input id="descVal" type="number" step="0.01" placeholder="0" />
+      </label>
+    </div>
+
+    <button id="btnCobrar" class="primary"> Cobrar y generar ticket</button>
+  </section>
+
+  <!-- Resumen numérico -->
+  <div id="resumen"></div>
+
+  <!-- Ticket -->
+  <pre id="ticket" class="ticket"></pre>
+</div>
+
+<script src="static/js/app.js"></script>
+<script>VentaPage.init();</script>
+</body>
+</html>
