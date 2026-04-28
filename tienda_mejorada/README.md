@@ -99,29 +99,6 @@ Vercel servirá:
 
 ---
 
-## 🐛 Bugs corregidos del proyecto original
-
-1. ❌ Import roto: `from controller.venta_controller` → archivo era `ventas_controller.py`
-2. ❌ Faltaban `import DetalleVenta, Venta` en `ventas_controller.py`
-3. ❌ Templates HTML con bloques markdown ` ``` ` mezclados (sintaxis rota)
-4. ❌ Templates `agregar_view.html` y `venta.html` no existían
-5. ❌ Carpeta `com.tienda.abarrotes` con puntos = nombre inválido como paquete Python
-6. ❌ `get_connection()` usaba ruta relativa rota
-7. ❌ CSS solicitado como `style.css` pero archivo era `Style.css` (mayúscula)
-8. ❌ Inyección SQL en queries (formateo con f-strings)
-9. ❌ Observer/Excepciones eran archivos vacíos
-10. ❌ `producto_unitario.py` siempre prefijaba `10` aunque el id ya fuera completo
-
----
-
-## 🧠 Patrones implementados
-
-- **Factory** (`ProductoFactory`): crea productos unitario / granel
-- **Strategy** (`DescuentoFijo`, `DescuentoPorcentaje`): descuentos intercambiables
-- **Observer** (`AlertaBajoStock`): observa el inventario y registra alertas cuando stock < 5
-- **Singleton** (`Inventario`): instancia única compartida en toda la app
-
----
 
 ## 👨‍💻 Autores originales
 * García Reyes Gamaliel
